@@ -704,6 +704,41 @@
   transform: translateY(-1px);
 }
 
+/* DBBL-specific Step Circles & Buttons:
+   Keep overall Red DBBL theme, with DBBL Blue active/Continue & DBBL Green completed/Submit */
+.submission-workspace[data-sbu="dbbl"] .step-item.active .step-circle {
+  border-color: #1e4296;
+  background: #1e4296;
+  box-shadow: 0 0 0 4px rgba(30, 66, 150, 0.16);
+}
+.submission-workspace[data-sbu="dbbl"] .step-item.active .step-label {
+  color: #1e4296;
+}
+.submission-workspace[data-sbu="dbbl"] .step-item.completed .step-circle {
+  border-color: #0c8945;
+  background: #0c8945;
+}
+.submission-workspace[data-sbu="dbbl"] .step-item.completed .step-label {
+  color: #0c8945;
+}
+.submission-workspace[data-sbu="dbbl"] .step-line.completed {
+  background: #0c8945;
+}
+.submission-workspace[data-sbu="dbbl"] .btn-sbu-primary {
+  background: #1e4296;
+  box-shadow: 0 6px 20px rgba(30, 66, 150, 0.25);
+}
+.submission-workspace[data-sbu="dbbl"] .btn-sbu-primary:hover {
+  background: #152f6e;
+}
+.submission-workspace[data-sbu="dbbl"] .btn-submit-idea {
+  background: #0c8945;
+  box-shadow: 0 6px 20px rgba(12, 137, 69, 0.28);
+}
+.submission-workspace[data-sbu="dbbl"] .btn-submit-idea:hover {
+  background: #096e37;
+}
+
 .submit-card-body {
   padding: var(--space-6);
 }
