@@ -315,9 +315,10 @@
 }
 
 .sbu-card-logo-box img {
-  max-height: 56px;
+  height: 52px;
   width: auto;
   object-fit: contain;
+  display: block;
   transition: transform 450ms var(--ease-spring);
 }
 
