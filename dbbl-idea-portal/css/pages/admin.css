@@ -1,0 +1,324 @@
+/* ═══════════════════════════════════════════════════════════════
+   DBBL Idea Portal — Admin Portal Styles
+   ═══════════════════════════════════════════════════════════════ */
+
+.admin-page {
+  min-height: calc(100vh - var(--header-height));
+}
+
+.admin-page-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+/* ── Admin Header ── */
+.admin-header {
+  margin-bottom: var(--space-8);
+}
+.admin-header h1 {
+  font-family: var(--font-brand);
+  font-size: var(--text-3xl);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+.admin-header p {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+/* ── Admin Tabs ── */
+.admin-tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 0;
+}
+
+.admin-tab {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all var(--duration-fast) var(--ease-out);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.admin-tab:hover {
+  color: var(--dbbl-navy);
+}
+.admin-tab.active {
+  color: var(--dbbl-navy);
+  border-bottom-color: var(--dbbl-navy);
+  font-weight: 600;
+}
+.admin-tab svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Download Section ── */
+.download-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.download-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  transition: all var(--duration-normal) var(--ease-out);
+}
+.download-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.download-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-2xl);
+  background: rgba(30,58,138,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dbbl-navy);
+}
+.download-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.download-title {
+  font-family: var(--font-brand);
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+}
+
+.download-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 280px;
+  line-height: var(--leading-relaxed);
+}
+
+.download-info {
+  display: flex;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ── Superusers Section ── */
+.superusers-section {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.superusers-header {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.superusers-title {
+  font-family: var(--font-brand);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.superusers-count {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--white);
+  background: var(--dbbl-navy);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.superuser-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.superuser-row:last-child {
+  border-bottom: none;
+}
+.superuser-row:hover {
+  background: var(--bg-muted);
+}
+
+.superuser-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.superuser-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--dbbl-navy), var(--dbbl-navy-light));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-family: var(--font-brand);
+}
+
+.superuser-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.superuser-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.superuser-email {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.superuser-badge {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: rgba(30,58,138,0.08);
+  color: var(--dbbl-navy);
+}
+
+.superuser-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ── Invitation Row ── */
+.invitation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(245,158,11,0.03);
+}
+.invitation-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.invitation-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: rgba(245,158,11,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d97706;
+}
+
+/* ── Add Superuser Form ── */
+.add-superuser-form {
+  padding: var(--space-5) var(--space-6);
+  background: var(--bg-muted);
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-end;
+}
+
+.add-superuser-form .form-group {
+  flex: 1;
+}
+
+/* ── Activity Log Preview ── */
+.activity-log-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  margin-top: var(--space-6);
+  overflow: hidden;
+}
+
+.activity-log-header {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.activity-log-title {
+  font-family: var(--font-brand);
+  font-size: var(--text-base);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+}
+.log-entry:last-child { border-bottom: none; }
+
+.log-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--gray-300);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.log-text {
+  flex: 1;
+  color: var(--text-secondary);
+}
+.log-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.log-time {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .download-section {
+    grid-template-columns: 1fr;
+  }
+  .admin-tabs {
+    overflow-x: auto;
+  }
+}

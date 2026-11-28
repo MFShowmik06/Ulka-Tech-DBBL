@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — DBBL Idea Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/login.css">
+</head>
+<body>
+  <div class="login-sky-wrapper">
+    <!-- Full-Screen Live Sky Video Background -->
+    <video class="sky-video" id="skyVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="assets/video/sky-clouds.mp4" type="video/mp4">
+    </video>
+    <div class="sky-scrim" aria-hidden="true"></div>
+    <div class="sky-sunlight" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="login-topbar">
+      <div class="login-topbar-brand">
+        <img src="assets/logos/dbbl-logo.svg" alt="Dutch-Bangla Bank">
+        <span>Idea Portal</span>
+      </div>
+
+      <div class="lang-switch login-lang-pill" role="group" aria-label="Language switcher">
+        <button type="button" class="active" data-lang="en">EN</button>
+        <button type="button" data-lang="bn">বাংলা</button>
+      </div>
+    </header>
+
+    <!-- Main Centered Composition -->
+    <main class="login-main">
+      <!-- Left: Inspiring Welcome Copy -->
+      <section class="login-hero-copy fade-in-up">
+        <div class="login-eyebrow">
+          <span class="login-eyebrow-dots"><i></i><i></i><i></i></span>
+          <span data-i18n="eyebrow">Dutch-Bangla Bank · Internal Innovation Platform</span>
+        </div>
+        <h1 class="login-hero-heading" data-i18n="heroHeading">Ideas That Move Us Forward.</h1>
+        <p class="login-hero-sub" data-i18n="heroSub">
+          A platform for turning your ideas into meaningful improvements.
+        </p>
+      </section>
+
+      <!-- Right: Glassmorphic Sign-In Card -->
+      <section class="login-card fade-in-up" aria-label="Sign in">
+        <div class="login-card-tricolor"><span></span><span></span><span></span></div>
+
+        <div class="login-card-logo">
+          <img src="assets/logos/dbbl-logo.svg" alt="Dutch-Bangla Bank" style="height:52px; width:auto;">
+        </div>
+
+        <h2 class="login-card-title" data-i18n="signInTitle">Sign in to DBBL Idea Portal</h2>
+        <p class="login-card-subtitle" data-i18n="signInSubtitle">Use your invited work email and password to continue.</p>
+
+        <div id="loginAlert" role="alert" style="display:none; padding:var(--space-3) var(--space-4); border-radius:var(--radius-md); font-size:var(--text-xs); margin-bottom:var(--space-4); background:rgba(234,35,42,0.1); color:var(--dbbl-red); border:1px solid rgba(234,35,42,0.2);"></div>
+
+        <form class="login-form" id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="email" data-i18n="emailLabel">Email address</label>
+            <input class="form-input" type="email" id="email" placeholder="you@dutchbanglabank.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password" data-i18n="passwordLabel">Password</label>
+            <div style="position:relative;">
+              <input class="form-input" type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required style="padding-right: 44px;">
+              <button type="button" class="icon-btn" id="togglePasswordBtn" style="position:absolute; right:4px; top:50%; transform:translateY(-50%);" aria-label="Show password">
+                <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-remember-row">
+            <label class="login-remember">
+              <input type="checkbox" checked>
+              <span data-i18n="rememberMe">Keep me signed in</span>
+            </label>
+            <button type="button" class="login-forgot" id="forgotPasswordBtn" data-i18n="forgotPassword">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary login-submit-btn" id="submitLoginBtn" data-i18n="signInBtn">
+            Sign In
+          </button>
+        </form>
+
+        <!-- Invitation-only notice (no public Sign Up) -->
+        <p class="login-invite-note" data-i18n="inviteNote">
+          Invitation-only platform for Dutch-Bangla Bank employees. Need access? Contact your superuser for an invitation link.
+        </p>
+
+        <!-- Quick Demo Login Helper for Local Testing -->
+        <div class="demo-credentials-card">
+          <div class="demo-credentials-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Local Demo Accounts (1-Click Sign In)
+          </div>
+          <div class="demo-role-row">
+            <button type="button" class="demo-role-btn" id="quickLoginMember">
+              <span class="demo-role-name">Member (Employee)</span>
+              <span class="demo-role-email">employee@demo.example</span>
+            </button>
+            <button type="button" class="demo-role-btn" id="quickLoginAdmin">
+              <span class="demo-role-name">Superuser (Admin)</span>
+              <span class="demo-role-email">member@demo.example</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Strip -->
+    <footer class="login-bottom-bar">
+      DBBL Idea Portal · Dutch-Bangla Bank · Your Trusted Partner · Times shown in Asia/Dhaka
+    </footer>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="forgotModalTitle">Reset your password</h3>
+        <button type="button" class="icon-btn" id="closeForgotModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm text-secondary" style="margin-bottom: var(--space-4);">
+          Enter your work email address. If an account exists, we'll send a one-time password reset link.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="resetEmail">Work email</label>
+          <input class="form-input" type="email" id="resetEmail" placeholder="you@dutchbanglabank.com">
+        </div>
+        <div id="resetConfirmMsg" style="display:none; margin-top:var(--space-3); padding:var(--space-3); border-radius:var(--radius-md); background:rgba(34,176,94,0.1); color:var(--dbbl-green); font-size:var(--text-xs);">
+          If an account exists for that email, a one-time reset link has been sent.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancelForgotModal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="sendResetBtn">Send reset link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Login Transition Overlay -->
+  <div class="login-transition-overlay" id="loginTransitionOverlay" aria-hidden="true">
+    <div class="login-transition-content">
+      <div class="login-transition-logo-wrap">
+        <img src="assets/logos/dbbl-logo.svg" alt="Dutch-Bangla Bank">
+      </div>
+      <div class="login-transition-title" id="loginTransitionTitle">Welcome back</div>
+      <div class="login-transition-sub" id="loginTransitionSub">Entering DBBL Idea Portal...</div>
+      <div class="login-tricolor-loader"></div>
+    </div>
+  </div>
+
+  <script src="js/brand-config.js"></script>
+  <script>
+    (function () {
+      const video = document.getElementById('skyVideo');
+      if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.pause();
+      }
+    })();
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

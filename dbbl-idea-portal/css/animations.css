@@ -1,0 +1,154 @@
+/* ═══════════════════════════════════════════════════════════════
+   DBBL Idea Portal — Animations
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Logo Stripes Draw-In (Sign-in page) ── */
+@keyframes stripeDrawBlue {
+  0%   { stroke-dashoffset: 200; opacity: 0; }
+  10%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes stripeDrawRed {
+  0%   { stroke-dashoffset: 200; opacity: 0; }
+  15%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes stripeDrawGreen {
+  0%   { stroke-dashoffset: 200; opacity: 0; }
+  20%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes ovalReveal {
+  0%   { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.login-logo-animated .stripe-blue {
+  stroke-dasharray: 200;
+  animation: stripeDrawBlue 1.2s ease-out forwards;
+}
+.login-logo-animated .stripe-red {
+  stroke-dasharray: 200;
+  animation: stripeDrawRed 1.2s ease-out 0.15s forwards;
+}
+.login-logo-animated .stripe-green {
+  stroke-dasharray: 200;
+  animation: stripeDrawGreen 1.2s ease-out 0.3s forwards;
+}
+.login-logo-animated .oval {
+  animation: ovalReveal 0.6s ease-out 0.9s forwards;
+  opacity: 0;
+}
+
+/* ── Thank You Celebration ── */
+@keyframes ringDraw {
+  0%   { stroke-dashoffset: 300; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes checkDraw {
+  0%   { stroke-dashoffset: 50; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes confettiDrop {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+}
+
+.thank-you-check .ring-blue {
+  stroke-dasharray: 300;
+  animation: ringDraw 0.8s ease-out forwards;
+}
+.thank-you-check .ring-red {
+  stroke-dasharray: 300;
+  animation: ringDraw 0.8s ease-out 0.1s forwards;
+}
+.thank-you-check .ring-green {
+  stroke-dasharray: 300;
+  animation: ringDraw 0.8s ease-out 0.2s forwards;
+}
+.thank-you-check .check {
+  stroke-dasharray: 50;
+  animation: checkDraw 0.4s ease-out 0.7s forwards;
+  stroke-dashoffset: 50;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confettiDrop 1.5s ease-out forwards;
+}
+
+/* ── Fade-in stagger ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.5s var(--ease-out) both;
+}
+.fade-in-up:nth-child(1) { animation-delay: 0s; }
+.fade-in-up:nth-child(2) { animation-delay: 0.08s; }
+.fade-in-up:nth-child(3) { animation-delay: 0.16s; }
+.fade-in-up:nth-child(4) { animation-delay: 0.24s; }
+.fade-in-up:nth-child(5) { animation-delay: 0.32s; }
+
+/* ── Pulse for stat numbers ── */
+@keyframes countPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.stat-animate .stat-value {
+  animation: countPulse 0.6s var(--ease-spring);
+}
+
+/* ── Slide deck transitions ── */
+@keyframes slideEnter {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideExit {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-30px); }
+}
+.slide-enter { animation: slideEnter 0.4s var(--ease-out) both; }
+.slide-exit  { animation: slideExit 0.4s var(--ease-out) both; }
+
+/* ── Shimmer loading placeholder ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ── Tricolor bar pulse ── */
+@keyframes tricolorPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+.tricolor-bar.animated span {
+  animation: tricolorPulse 2s ease-in-out infinite;
+}
+.tricolor-bar.animated span:nth-child(2) { animation-delay: 0.3s; }
+.tricolor-bar.animated span:nth-child(3) { animation-delay: 0.6s; }
+
+/* ── Spin ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-default);
+  border-top-color: var(--dbbl-navy);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}

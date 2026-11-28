@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Home — DBBL Idea Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+  <!-- ═══════════════ COMMON DBBL HEADER ═══════════════ -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="home.html" class="header-brand">
+        <img src="assets/logos/dbbl-logo.svg" alt="Dutch-Bangla Bank" class="header-brand-logo">
+        <div class="header-brand-divider"></div>
+        <span class="header-brand-text">Idea Portal</span>
+      </a>
+
+      <nav class="header-nav">
+        <a href="home.html" class="nav-tab active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="active">EN</button>
+          <button type="button">বাং</button>
+        </div>
+
+        <button type="button" class="icon-btn" aria-label="Toggle appearance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <div style="position:relative;">
+          <div class="avatar" tabindex="0" role="button" aria-label="Account menu">MR</div>
+          <div class="dropdown-menu" id="userMenu" style="display:none;">
+            <div style="padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-default);">
+              <div style="font-weight:600; font-size:var(--text-sm);" id="menuUserName">Mahir Rahman</div>
+              <div style="font-size:var(--text-xs); color:var(--text-muted);" id="menuUserEmail">employee@demo.example</div>
+            </div>
+            <button type="button" class="dropdown-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              Notifications & Email
+            </button>
+            <button type="button" class="dropdown-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Change Password
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" id="signOutBtn" style="color:var(--dbbl-red);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-page">
+    <!-- ═══════════════ WELCOME HERO ═══════════════ -->
+    <section class="home-hero">
+      <div class="hero-content">
+        <div>
+          <p class="hero-greeting">Dutch-Bangla Bank · Internal Innovation Platform</p>
+          <h1 class="hero-title" id="welcomeHeading">Welcome, Mahir</h1>
+          <p class="hero-subtitle">Submit ideas to improve Dutch-Bangla Bank or Rocket, and track every decision in one place.</p>
+        </div>
+        <button type="button" class="hero-cta-btn" id="heroSubmitBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Submit an Idea
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════ THREE COUNTERS ═══════════════ -->
+    <section class="stats-section">
+      <div class="stat-cards-grid">
+        <div class="stat-card stat-navy fade-in-up stat-animate">
+          <div class="stat-icon navy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Your ideas</span>
+          </div>
+        </div>
+
+        <div class="stat-card stat-green fade-in-up stat-animate">
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">1</span>
+            <span class="stat-label">Accepted</span>
+          </div>
+        </div>
+
+        <div class="stat-card stat-red fade-in-up stat-animate">
+          <div class="stat-icon red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">47</span>
+            <span class="stat-label">Ideas at DBBL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <div class="home-container">
+
+      <!-- ── VIEW 1: MEMBER HOME OVERVIEW ── -->
+      <div id="homeOverviewView" class="home-overview-grid">
+        <!-- Prominent Submit Idea Entry Card -->
+        <section class="submit-entry-card fade-in-up">
+          <span class="submit-entry-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            DBBL Innovation Ecosystem
+          </span>
+          <h2>Have an idea that could make things better?</h2>
+          <p>
+            Share your proposal in four guided steps. Choose whether your idea belongs to Dutch-Bangla Bank or Rocket, and watch it turn into a presentation-ready pitch deck automatically.
+          </p>
+          <div class="submit-entry-sbu-pills">
+            <div class="sbu-mini-pill">
+              <img src="assets/logos/dbbl-logo.svg" alt="DBBL">
+              Dutch-Bangla Bank
+            </div>
+            <div class="sbu-mini-pill">
+              <img src="assets/logos/rocket-logo.jpg" alt="Rocket">
+              Rocket
+            </div>
+          </div>
+          <div style="padding-top: var(--space-2);">
+            <button type="button" class="btn btn-primary btn-lg" id="startSubmitBtn">
+              Submit an Idea
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Your Ideas List (Common DBBL view with SBU badges) -->
+        <aside class="ideas-section">
+          <div class="ideas-section-header">
+            <h3 class="ideas-section-title">Your Ideas</h3>
+            <span class="ideas-count">3 ideas</span>
+          </div>
+
+          <div class="ideas-list">
+            <a href="idea.html?sbu=dbbl" class="idea-card fade-in-up">
+              <div class="idea-card-header">
+                <span class="idea-card-title">Mobile Salary Advance Notification</span>
+                <span class="badge-status badge-accepted"><span class="dot"></span>Accepted</span>
+              </div>
+              <p class="idea-card-summary">Send push notifications to employees when salary advance is processed, reducing branch visits by 60%.</p>
+              <div class="idea-card-footer">
+                <div class="idea-card-meta">
+                  <span class="idea-card-target dbbl">
+                    <img src="assets/logos/dbbl-logo.svg" alt="DBBL" style="height:12px; width:auto;"> DBBL
+                  </span>
+                  <span>Nov 15, 2026</span>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </a>
+
+            <a href="idea.html?sbu=rocket" class="idea-card fade-in-up">
+              <div class="idea-card-header">
+                <span class="idea-card-title">QR Code Cash Withdrawal at ATMs</span>
+                <span class="badge-status badge-review"><span class="dot"></span>In review</span>
+              </div>
+              <p class="idea-card-summary">Allow Rocket users to generate a one-time QR code from the app for cardless ATM withdrawals.</p>
+              <div class="idea-card-footer">
+                <div class="idea-card-meta">
+                  <span class="idea-card-target rocket">
+                    <img src="assets/logos/rocket-logo.jpg" alt="Rocket" style="height:12px; width:auto;"> Rocket
+                  </span>
+                  <span>Nov 20, 2026</span>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </a>
+
+            <a href="idea.html?sbu=dbbl" class="idea-card fade-in-up">
+              <div class="idea-card-header">
+                <span class="idea-card-title">Automated Branch Energy Audit</span>
+                <span class="badge-status badge-submitted"><span class="dot"></span>Submitted</span>
+              </div>
+              <p class="idea-card-summary">Implement smart meters and automated monitoring to reduce electricity costs across all 200+ branches.</p>
+              <div class="idea-card-footer">
+                <div class="idea-card-meta">
+                  <span class="idea-card-target dbbl">
+                    <img src="assets/logos/dbbl-logo.svg" alt="DBBL" style="height:12px; width:auto;"> DBBL
+                  </span>
+                  <span>Nov 22, 2026</span>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ── VIEW 2: SBU SELECTION ("Where does your idea belong?") ── -->
+      <section id="sbuSelectionView" class="sbu-selection-stage" style="display:none;" aria-label="Choose business unit">
+        <div class="sbu-stage-topbar">
+          <button type="button" class="btn btn-ghost btn-sm" id="backToHomeFromSbu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to Home
+          </button>
+          <span class="text-xs text-muted">Step 0 · Select Business Unit</span>
+        </div>
+
+        <div class="sbu-stage-header">
+          <h2>Where does your idea belong?</h2>
+          <p>Choose the business unit your idea is intended to improve.</p>
+        </div>
+
+        <div class="sbu-cards-grid">
+          <!-- Option A: Dutch-Bangla Bank -->
+          <button type="button" class="sbu-card sbu-card-dbbl" data-select-sbu="dbbl">
+            <div class="sbu-card-logo-box">
+              <img src="assets/logos/dbbl-logo.svg" alt="Dutch-Bangla Bank">
+            </div>
+            <div>
+              <h3 class="sbu-card-title">Dutch-Bangla Bank</h3>
+            </div>
+            <p class="sbu-card-desc">
+              Ideas for improving banking services, operations, customer experiences, and organizational processes.
+            </p>
+            <div class="sbu-card-action">
+              Continue with Dutch-Bangla Bank
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </button>
+
+          <!-- Option B: Rocket -->
+          <button type="button" class="sbu-card sbu-card-rocket" data-select-sbu="rocket">
+            <div class="sbu-card-logo-box">
+              <img src="assets/logos/rocket-logo.jpg" alt="Rocket">
+            </div>
+            <div>
+              <h3 class="sbu-card-title">Rocket</h3>
+            </div>
+            <p class="sbu-card-desc">
+              Ideas for improving digital financial services, mobile banking experiences, operations, and innovation.
+            </p>
+            <div class="sbu-card-action">
+              Continue with Rocket
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ── VIEW 3: BRAND-AWARE 4-STEP SUBMISSION WORKSPACE ── -->
+      <section id="submissionWorkspace" class="submission-workspace" data-sbu="dbbl" style="display:none;">
+        <!-- SBU Brand Context Banner -->
+        <div class="sbu-context-bar">
+          <div class="sbu-context-left">
+            <img src="assets/logos/dbbl-logo.svg" alt="Selected SBU" class="sbu-context-logo" id="sbuContextLogo">
+            <div>
+              <div class="sbu-context-label">Idea Submission Workspace</div>
+              <div class="sbu-context-name" id="sbuContextName">Dutch-Bangla Bank</div>
+            </div>
+          </div>
+          <div class="sbu-context-right">
+            <span class="autosave-pill" id="autosaveStatus">
+              <span class="autosave-dot"></span>
+              Draft saved in browser
+            </span>
+            <button type="button" class="btn btn-secondary btn-sm" id="changeSbuBtn">
+              Change business unit
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Form + Sticky Live Pitch Deck Preview -->
+        <div class="submission-split-grid">
+          <!-- LEFT: 4-Step Form -->
+          <div class="submit-card">
+            <div class="submit-card-header">
+              <div class="submit-card-title">
+                <div class="icon-wrapper">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <h3>Submit an Idea</h3>
+              </div>
+              <span class="text-sm text-muted" id="stepCounterLabel">Step 1 of 4</span>
+            </div>
+
+            <div style="padding: var(--space-4) var(--space-6) 0;">
+              <div class="steps-indicator">
+                <div class="step-item active" data-step="1">
+                  <div class="step-circle">1</div>
+                  <span class="step-label">Basics</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="2">
+                  <div class="step-circle">2</div>
+                  <span class="step-label">Problem</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="3">
+                  <div class="step-circle">3</div>
+                  <span class="step-label">Solution</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-item" data-step="4">
+                  <div class="step-circle">4</div>
+                  <span class="step-label">Impact & Plan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="submit-card-body">
+              <div id="formValidationBanner" role="alert" style="display:none; margin-bottom:var(--space-4); padding:var(--space-3) var(--space-4); border-radius:var(--radius-md); background:rgba(234,35,42,0.08); color:var(--dbbl-red); font-size:var(--text-xs); border:1px solid rgba(234,35,42,0.2);"></div>
+
+              <!-- STEP 1: BASICS -->
+              <div class="form-step form-step-content" id="stepContent1">
+                <div class="form-group">
+                  <label class="form-label" for="ideaTitle">Idea title <span class="required">*</span></label>
+                  <input class="form-input" type="text" id="ideaTitle" placeholder="Give your idea a short, clear title">
+                  <span class="form-error" id="ideaTitleError" style="display:none;"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ideaSummary">Your idea in one sentence <span class="required">*</span></label>
+                  <input class="form-input" type="text" id="ideaSummary" placeholder="Summarize your idea in a single clear sentence">
+                  <span class="form-error" id="ideaSummaryError" style="display:none;"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Your name</label>
+                  <div class="radio-group">
+                    <label class="radio-option selected">
+                      <input type="radio" name="anonymity" value="show" checked>
+                      Show my name
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="anonymity" value="anon">
+                      Post anonymously
+                    </label>
+                  </div>
+                  <span class="form-hint">Anonymous ideas never display your name anywhere in the portal, deck, or Excel export.</span>
+                </div>
+
+                <div class="form-step-actions">
+                  <div></div>
+                  <button type="button" class="btn btn-sbu-primary btn-next-step">
+                    Continue
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 2: PROBLEM -->
+              <div class="form-step form-step-content" id="stepContent2" style="display:none;">
+                <div class="form-group">
+                  <label class="form-label" for="probSolve">What problem does it solve? <span class="required">*</span></label>
+                  <textarea class="form-textarea" id="probSolve" placeholder="Describe the specific friction, delay, or challenge..."></textarea>
+                  <span class="form-error" id="probSolveError" style="display:none;"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="probAffected">Who is affected?</label>
+                  <input class="form-input" type="text" id="probAffected" placeholder="e.g. Branch officers, customers, operations team">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="probProof">How do you know it's a real problem?</label>
+                  <textarea class="form-textarea" id="probProof" style="min-height:84px;" placeholder="Share observations, customer feedback, or recurring bottlenecks..."></textarea>
+                </div>
+
+                <div class="form-step-actions">
+                  <button type="button" class="btn btn-secondary btn-back-step">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    Back
+                  </button>
+                  <button type="button" class="btn btn-sbu-primary btn-next-step">
+                    Continue
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 3: SOLUTION -->
+              <div class="form-step form-step-content" id="stepContent3" style="display:none;">
+                <div class="form-group">
+                  <label class="form-label" for="solIdea">What is your idea? <span class="required">*</span></label>
+                  <textarea class="form-textarea" id="solIdea" placeholder="Explain your proposed improvement clearly..."></textarea>
+                  <span class="form-error" id="solIdeaError" style="display:none;"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="solWork">How would it work?</label>
+                  <textarea class="form-textarea" id="solWork" style="min-height:84px;" placeholder="Outline the workflow or user experience..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="solBenefits">Who benefits, and how?</label>
+                  <input class="form-input" type="text" id="solBenefits" placeholder="Describe the positive outcome for customers or staff">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="solWhyNow">Why now?</label>
+                  <input class="form-input" type="text" id="solWhyNow" placeholder="Why is this the right moment for this change?">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="solProcess">Current process</label>
+                  <input class="form-input" type="text" id="solProcess" placeholder="How is this handled today?">
+                </div>
+
+                <div class="form-step-actions">
+                  <button type="button" class="btn btn-secondary btn-back-step">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    Back
+                  </button>
+                  <button type="button" class="btn btn-sbu-primary btn-next-step">
+                    Continue
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 4: IMPACT & PLAN -->
+              <div class="form-step form-step-content" id="stepContent4" style="display:none;">
+                <div class="form-group">
+                  <label class="form-label">Main kind of impact</label>
+                  <div class="radio-group" style="flex-wrap:wrap;">
+                    <label class="radio-option selected"><input type="radio" name="impactType" value="Saves money" checked> Saves money</label>
+                    <label class="radio-option"><input type="radio" name="impactType" value="Saves time"> Saves time</label>
+                    <label class="radio-option"><input type="radio" name="impactType" value="Better quality"> Better quality</label>
+                    <label class="radio-option"><input type="radio" name="impactType" value="Safer work"> Safer work</label>
+                    <label class="radio-option"><input type="radio" name="impactType" value="More revenue"> More revenue</label>
+                    <label class="radio-option"><input type="radio" name="impactType" value="Better experience"> Better experience</label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="expImpact">Expected impact</label>
+                  <textarea class="form-textarea" id="expImpact" style="min-height:80px;" placeholder="Quantify or describe the expected improvement..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="testPlan">How could we test it first?</label>
+                  <input class="form-input" type="text" id="testPlan" placeholder="e.g. Small pilot in selected branches">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="measureSuccess">How will we know it worked?</label>
+                  <input class="form-input" type="text" id="measureSuccess" placeholder="e.g. Turnaround time reduced by 40%">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="whatNeed">What do you need?</label>
+                  <input class="form-input" type="text" id="whatNeed" placeholder="Resources, approvals, or technical support">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="whatWrong">What could go wrong?</label>
+                  <input class="form-input" type="text" id="whatWrong" placeholder="Key risks or edge cases to watch for">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="whoWork">Who would work on it?</label>
+                  <input class="form-input" type="text" id="whoWork" placeholder="Teams or roles that should be involved">
+                </div>
+
+                <div class="before-submit-box">
+                  <span>Before you submit: <strong id="anonymitySummaryText">Your name is shown</strong></span>
+                </div>
+
+                <div class="form-step-actions">
+                  <button type="button" class="btn btn-secondary btn-back-step">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    Back
+                  </button>
+                  <button type="button" class="btn btn-sbu-primary btn-submit-idea">
+                    Submit Idea
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Sticky Live Pitch Deck Preview -->
+          <aside class="live-deck-column">
+            <div class="live-deck-card">
+              <div class="live-deck-header">
+                <span class="live-deck-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Live Pitch Deck Preview
+                </span>
+                <button type="button" class="btn btn-ghost btn-sm live-deck-toggle-mobile" id="toggleMobilePreviewBtn">
+                  Expand
+                </button>
+              </div>
+
+              <div class="live-deck-body is-collapsed-mobile" id="liveDeckBody">
+                <div class="live-slide-frame theme-dbbl" id="liveSlideFrame">
+                  <!-- Rendered dynamically by JS based on selected SBU & active slide -->
+                </div>
+
+                <div class="deck-outline" id="liveDeckOutline">
+                  <button type="button" class="deck-outline-thumb active" data-preview-slide="0">1. Cover</button>
+                  <button type="button" class="deck-outline-thumb" data-preview-slide="1">2. Problem</button>
+                  <button type="button" class="deck-outline-thumb" data-preview-slide="2">3. Idea</button>
+                  <button type="button" class="deck-outline-thumb" data-preview-slide="3">4. Impact</button>
+                </div>
+
+                <div class="deck-template-notice" id="deckTemplateNotice" style="display:none;"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════ COMMON DBBL FOOTER ═══════════════ -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-tricolor"><span></span><span></span><span></span></div>
+      <p class="footer-brand"><strong>DBBL Idea Portal</strong></p>
+      <p class="footer-tagline">Ideas from the people closest to the work</p>
+      <div class="footer-meta">
+        <span>Dutch-Bangla Bank</span>
+        <span>•</span>
+        <span>Times shown in Asia/Dhaka</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SBU Full-Screen Color Blast Transition Overlay -->
+  <div class="sbu-transition-overlay" id="sbuTransitionOverlay" aria-hidden="true">
+    <div class="sbu-blast-circle" id="sbuBlastCircle"></div>
+    <div class="sbu-blast-center">
+      <div class="sbu-blast-logo-pill">
+        <img src="assets/logos/dbbl-logo.svg" alt="" id="sbuBlastLogo">
+      </div>
+      <div class="sbu-blast-title" id="sbuBlastTitle">Dutch-Bangla Bank</div>
+      <div class="sbu-blast-subtitle" id="sbuBlastSubtitle">Loading your branded workspace...</div>
+    </div>
+  </div>
+
+  <script src="js/brand-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pitch Deck — DBBL Idea Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/deck.css">
+</head>
+<body>
+  <div class="deck-page theme-dbbl" id="deckPage">
+    <!-- ═══════════════ DECK HEADER ═══════════════ -->
+    <div class="deck-header">
+      <div class="deck-header-left">
+        <a href="idea.html" class="deck-header-back" id="deckBackLink">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to idea
+        </a>
+        <span style="color:rgba(255,255,255,0.2);">|</span>
+        <span class="deck-header-title" id="deckHeaderTitle">Mobile Salary Advance Notification</span>
+        <span class="deck-header-slide-num" id="deckSlideNum">Slide 1 of 9</span>
+      </div>
+
+      <div class="deck-header-actions">
+        <!-- Switch between DBBL & Rocket Slide Templates -->
+        <div class="deck-template-switch" role="group" aria-label="Switch slide template">
+          <button type="button" data-deck-sbu="dbbl" class="active">DBBL Template</button>
+          <button type="button" data-deck-sbu="rocket">Rocket Template</button>
+        </div>
+
+        <button type="button" class="deck-action-btn" id="deckPresentBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Present
+        </button>
+        <button type="button" class="deck-action-btn" id="deckPrintBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ DECK BODY ═══════════════ -->
+    <div class="deck-body">
+      <!-- Thumbnail Strip -->
+      <div class="deck-thumbnails" id="deckThumbnails"></div>
+
+      <!-- Slide Viewport -->
+      <div class="deck-viewport">
+        <button type="button" class="deck-nav-btn prev" id="deckPrevBtn" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="deck-nav-btn next" id="deckNextBtn" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="deck-slide theme-dbbl slide-enter" id="deckSlide">
+          <!-- Rendered dynamically by app.js based on DBBL or Rocket template -->
+        </div>
+
+        <p class="deck-template-flag" id="deckTemplateFlag" style="display:none;">
+          Rocket branded deck · Uses official Rocket logo and brand colors (dedicated Rocket PowerPoint template not yet supplied).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/brand-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
